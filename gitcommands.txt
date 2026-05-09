@@ -337,4 +337,93 @@ fbffca5 (HEAD -> main, feature-update) add services to route packages
 (venv) PS D:\Solutions\Flask\fullstackweb> git branch dummy-branch
 (venv) PS D:\Solutions\Flask\fullstackweb> git branch -D dummy-branch
 Deleted branch dummy-branch (was fbffca5).
+(venv) PS D:\Solutions\Flask\fullstackweb> git 
+git checkout -b feature-update
+git add .
+git commit -m "New feature added"
+git checkout main
+git merge feature-update
+git branch -d feature-update
+
+branch 'main' set up to track 'origin/main'.
+(venv) PS D:\Solutions\Flask\fullstackweb> git stash -u
+Saved working directory and index state WIP on main: fbffca5 add services to route packages
+(venv) PS D:\Solutions\Flask\fullstackweb> git stash list
+stash@{0}: WIP on main: fbffca5 add services to route packages
+(venv) PS D:\Solutions\Flask\fullstackweb> git stash apply
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   gitcommands.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   server.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        __pycache__/
+        notes.txt
+
+(venv) PS D:\Solutions\Flask\fullstackweb> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   gitcommands.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   server.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        __pycache__/
+        notes.txt
+
+(venv) PS D:\Solutions\Flask\fullstackweb> git add
+Nothing specified, nothing added.
+hint: Maybe you wanted to say 'git add .'?
+hint: Disable this message with "git config set advice.addEmptyPathspec false"
+(venv) PS D:\Solutions\Flask\fullstackweb> git add notes.txt
+(venv) PS D:\Solutions\Flask\fullstackweb> git add server.py
+(venv) PS D:\Solutions\Flask\fullstackweb> git commit -m "adding another profile messaging"
+[main 7f3fc5a] adding another profile messaging
+ 3 files changed, 345 insertions(+)
+ create mode 100644 gitcommands.txt
+ create mode 100644 notes.txt
+(venv) PS D:\Solutions\Flask\fullstackweb> git add server.py
+(venv) PS D:\Solutions\Flask\fullstackweb> git commit -m "adding error pronable code"
+[main cd34795] adding error pronable code
+ 1 file changed, 4 insertions(+)
+(venv) PS D:\Solutions\Flask\fullstackweb> git log --online
+fatal: unrecognized argument: --online
+(venv) PS D:\Solutions\Flask\fullstackweb> git log --oneline
+cd34795 (HEAD -> main) adding error pronable code
+7f3fc5a adding another profile messaging
+fbffca5 (origin/main) add services to route packages
+79f9865 adding the helloom message
+6603c02 add routing for adding the route
+1d3e541 Initial commit: server.py with basic Python code
+(venv) PS D:\Solutions\Flask\fullstackweb> git reset --soft HEAD~1
+(venv) PS D:\Solutions\Flask\fullstackweb> git add server.py
+(venv) PS D:\Solutions\Flask\fullstackweb> git commit -m "fix broken error code using the soft reset"
+[main d471ab7] fix broken error code using the soft reset
+ 1 file changed, 4 insertions(+)
+(venv) PS D:\Solutions\Flask\fullstackweb> git revert HEAD
+[main 5077d0f] Revert "fix broken error code using the soft reset"
+ 1 file changed, 4 deletions(-)
+(venv) PS D:\Solutions\Flask\fullstackweb> git log --oneline
+5077d0f (HEAD -> main) Revert "fix broken error code using the soft reset"
+d471ab7 fix broken error code using the soft reset
+7f3fc5a adding another profile messaging
+fbffca5 (origin/main) add services to route packages
+79f9865 adding the helloom message
+6603c02 add routing for adding the route
+1d3e541 Initial commit: server.py with basic Python code
 (venv) PS D:\Solutions\Flask\fullstackweb> 
