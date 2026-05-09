@@ -56,6 +56,10 @@ def services():
 def profile():
     return "Profile Page for om kaushik"
 
+@app.route("/broken")
+def broken():
+    return "Broken Code"
+
 if __name__ == '__main__':
 
     app.run(debug=True, host='127.0.0.1',port=3000)
