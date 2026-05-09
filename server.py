@@ -46,7 +46,11 @@ def about():
 
 @app.route("/helloom")
 def contact():
-    return "Hello Omparkash Kaushik"
+    return "Hello Omparkash Kaushikgit"
+
+@app.route("/services")
+def services():
+    return "Services Page"
 
 if __name__ == '__main__':
 
