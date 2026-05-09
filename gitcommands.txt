@@ -1,0 +1,340 @@
+Successfully installed blinker-1.9.0 click-8.3.3 colorama-0.4.6 flask-3.1.3 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.3 werkzeug-3.1.8
+
+[notice] A new release of pip is available: 26.0.1 -> 26.1.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+(venv) PS D:\Solutions\Flask\fullstackweb> pip install python-dotenv  
+Collecting python-dotenv
+  Using cached python_dotenv-1.2.2-py3-none-any.whl.metadata (27 kB)
+Using cached python_dotenv-1.2.2-py3-none-any.whl (22 kB)
+Installing collected packages: python-dotenv
+Successfully installed python-dotenv-1.2.2
+
+[notice] A new release of pip is available: 26.0.1 -> 26.1.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+(venv) PS D:\Solutions\Flask\fullstackweb> git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        server.py
+        templates/
+
+nothing added to commit but untracked files present (use "git add" to track)
+(venv) PS D:\Solutions\Flask\fullstackweb> git add server.py
+(venv) PS D:\Solutions\Flask\fullstackweb> git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   server.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        templates/
+
+(venv) PS D:\Solutions\Flask\fullstackweb> git add templates
+(venv) PS D:\Solutions\Flask\fullstackweb> git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   server.py
+        new file:   templates/about.html
+        new file:   templates/account-created.html
+        new file:   templates/contact.html
+        new file:   templates/form-page.html
+        new file:   templates/index.html
+        new file:   templates/nav-bar.html
+
+(venv) PS D:\Solutions\Flask\fullstackweb> git commit -m "Initial commit: server.py with basic Python code"       
+[master (root-commit) 1d3e541] Initial commit: server.py with basic Python code
+ 7 files changed, 159 insertions(+)
+ create mode 100644 server.py
+ create mode 100644 templates/about.html
+ create mode 100644 templates/account-created.html
+ create mode 100644 templates/contact.html
+ create mode 100644 templates/form-page.html
+ create mode 100644 templates/index.html
+ create mode 100644 templates/nav-bar.html
+(venv) PS D:\Solutions\Flask\fullstackweb> git remote add-origin https://github.com/kaushikop03/fullstackweb.git                             
+error: unknown subcommand: `add-origin'
+usage: git remote [-v | --verbose]
+   or: git remote add [-t <branch>] [-m <master>] [-f] [--tags | --no-tags] [--mirror=<fetch|push>] <name> <url>
+   or: git remote rename [--[no-]progress] <old> <new>
+   or: git remote remove <name>
+   or: git remote set-head <name> (-a | --auto | -d | --delete | <branch>)
+   or: git remote [-v | --verbose] show [-n] <name>
+   or: git remote prune [-n | --dry-run] <name>
+   or: git remote [-v | --verbose] update [-p | --prune] [(<group> | <remote>)...]
+   or: git remote set-branches [--add] <name> <branch>...
+   or: git remote get-url [--push] [--all] <name>
+   or: git remote set-url [--push] <name> <newurl> [<oldurl>]
+   or: git remote set-url --add <name> <newurl>
+   or: git remote set-url --delete <name> <url>
+
+    -v, --[no-]verbose    be verbose; must be placed before a subcommand
+
+(venv) PS D:\Solutions\Flask\fullstackweb> git remote add origin https://github.com/kaushikop03/fullstackweb.git       
+(venv) PS D:\Solutions\Flask\fullstackweb> git remote -v
+origin  https://github.com/kaushikop03/fullstackweb.git (fetch)
+origin  https://github.com/kaushikop03/fullstackweb.git (push)
+(venv) PS D:\Solutions\Flask\fullstackweb> git branch -M main
+(venv) PS D:\Solutions\Flask\fullstackweb> git push -u origin main
+Enumerating objects: 10, done.
+Counting objects: 100% (10/10), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (10/10), done.
+Writing objects: 100% (10/10), 1.68 KiB | 573.00 KiB/s, done.
+Total 10 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), done.
+To https://github.com/kaushikop03/fullstackweb.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+(venv) PS D:\Solutions\Flask\fullstackweb> flask run
+Usage: flask run [OPTIONS]
+Try 'flask run --help' for help.
+
+Error: Could not locate a Flask application. Use the 'flask --app' option, 'FLASK_APP' environment variable, or a 'wsgi.py' or 'app.py' file in the current directory.
+(venv) PS D:\Solutions\Flask\fullstackweb> flask --app server run
+ * Serving Flask app 'server'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [09/May/2026 15:23:53] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 15:23:53] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 15:23:55] "GET /about HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 15:23:57] "GET /contact HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 15:23:58] "GET /form HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 15:27:20] "GET /contact HTTP/1.1" 200 -
+(venv) PS D:\Solutions\Flask\fullstackweb> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   server.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        __pycache__/
+        giturl.txt.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+(venv) PS D:\Solutions\Flask\fullstackweb> git add giturl
+fatal: pathspec 'giturl' did not match any files
+(venv) PS D:\Solutions\Flask\fullstackweb> git add giturl.txt.txt
+(venv) PS D:\Solutions\Flask\fullstackweb> git diff
+diff --git a/server.py b/server.py
+index 6b5c03b..e1dd648 100644
+--- a/server.py
++++ b/server.py
+@@ -40,6 +40,10 @@ def form_page():
+ 
+     return render_template('form-page.html')
+ 
++@app.route("/about")
++def about():
++    return "About Page"
++
+ if __name__ == '__main__':
+ 
+     app.run(debug=True, host='127.0.0.1',port=3000)
+\ No newline at end of file
+(venv) PS D:\Solutions\Flask\fullstackweb> git add -p server.py 
+diff --git a/server.py b/server.py
+index 6b5c03b..e1dd648 100644
+--- a/server.py
++++ b/server.py
+@@ -40,6 +40,10 @@ def form_page():
+ 
+     return render_template('form-page.html')
+ 
++@app.route("/about")
++def about():
++    return "About Page"
++
+ if __name__ == '__main__':
+ 
+     app.run(debug=True, host='127.0.0.1',port=3000)
+\ No newline at end of file
+(1/1) Stage this hunk [y,n,q,a,d,e,p,?]? y
+
+(venv) PS D:\Solutions\Flask\fullstackweb> git commit -m "add routing for adding the route"
+[main 6603c02] add routing for adding the route
+ 2 files changed, 6 insertions(+)
+ create mode 100644 giturl.txt.txt
+(venv) PS D:\Solutions\Flask\fullstackweb> git add server.py
+(venv) PS D:\Solutions\Flask\fullstackweb> git commit -m "adding the helloom message"
+[main 79f9865] adding the helloom message
+ 1 file changed, 4 insertions(+)
+(venv) PS D:\Solutions\Flask\fullstackweb> git log
+commit 79f98658f89a719937c92d2572635abe295b5a2a (HEAD -> main)
+Author: kaushikop03 <kaushikop03@gmail.com>
+Date:   Sat May 9 15:34:40 2026 +0530
+
+    adding the helloom message
+
+commit 6603c025f3593e729f92fa70ab89abe0077e5989
+Author: kaushikop03 <kaushikop03@gmail.com>
+Date:   Sat May 9 15:32:09 2026 +0530
+
+    add routing for adding the route
+
+commit 1d3e54182383cc96609230bd95477ce4c889c8db (origin/main)
+Author: kaushikop03 <kaushikop03@gmail.com>
+Date:   Sat May 9 15:10:49 2026 +0530
+
+    Initial commit: server.py with basic Python code
+(venv) PS D:\Solutions\Flask\fullstackweb> git log --oneline
+79f9865 (HEAD -> main) adding the helloom message
+6603c02 add routing for adding the route
+1d3e541 (origin/main) Initial commit: server.py with basic Python code
+(venv) PS D:\Solutions\Flask\fullstackweb> git branch feature-update
+(venv) PS D:\Solutions\Flask\fullstackweb> git checkout feature-update
+Switched to branch 'feature-update'
+(venv) PS D:\Solutions\Flask\fullstackweb> git add server.py
+(venv) PS D:\Solutions\Flask\fullstackweb> git commit -m "add services to route packages"
+[feature-update fbffca5] add services to route packages
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+(venv) PS D:\Solutions\Flask\fullstackweb> git switch main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+(venv) PS D:\Solutions\Flask\fullstackweb> git merge feature-update
+Updating 79f9865..fbffca5
+Fast-forward
+ server.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+(venv) PS D:\Solutions\Flask\fullstackweb> cat server.py
+from flask import Flask, request, jsonify , render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+
+def home_page():
+
+    return render_template('index.html', first_name = 'Sukant')
+
+@app.route('/about')
+
+def about_page():
+
+    return render_template('about.html')
+
+@app.route('/contact')
+
+def contact_page():
+
+    return render_template('contact.html')
+
+@app.route('/form')
+
+def form_page():
+
+    return render_template('form-page.html')
+
+@app.post('/create-account')
+
+def create_account():
+
+    first_name = request.form.get('first_name')
+
+    last_name = request.form.get('last_name')
+
+    return render_template('account-created.html', first_name = first_name, last_name = last_name) 
+
+def form_page():
+
+    return render_template('form-page.html')
+
+@app.route("/about")
+def about():
+    return "About Page"
+
+@app.route("/helloom")
+def contact():
+    return "Hello Omparkash Kaushikgit"
+
+@app.route("/services")
+def services():
+    return "Services Page"
+
+if __name__ == '__main__':
+
+    app.run(debug=True, host='127.0.0.1',port=3000)
+(venv) PS D:\Solutions\Flask\fullstackweb> Get-Content Server.py
+from flask import Flask, request, jsonify , render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+
+def home_page():
+
+    return render_template('index.html', first_name = 'Sukant')
+
+@app.route('/about')
+
+def about_page():
+
+    return render_template('about.html')
+
+@app.route('/contact')
+
+def contact_page():
+
+    return render_template('contact.html')
+
+@app.route('/form')
+
+def form_page():
+
+    return render_template('form-page.html')
+
+@app.post('/create-account')
+
+def create_account():
+
+    first_name = request.form.get('first_name')
+
+    last_name = request.form.get('last_name')
+
+    return render_template('account-created.html', first_name = first_name, last_name = last_name) 
+
+def form_page():
+
+    return render_template('form-page.html')
+
+@app.route("/about")
+def about():
+    return "About Page"
+
+@app.route("/helloom")
+def contact():
+    return "Hello Omparkash Kaushikgit"
+
+@app.route("/services")
+def services():
+    return "Services Page"
+
+if __name__ == '__main__':
+
+    app.run(debug=True, host='127.0.0.1',port=3000)
+(venv) PS D:\Solutions\Flask\fullstackweb> git log --oneline
+fbffca5 (HEAD -> main, feature-update) add services to route packages
+79f9865 adding the helloom message
+6603c02 add routing for adding the route
+1d3e541 (origin/main) Initial commit: server.py with basic Python code
+(venv) PS D:\Solutions\Flask\fullstackweb> git branch dummy-branch
+(venv) PS D:\Solutions\Flask\fullstackweb> git branch -D dummy-branch
+Deleted branch dummy-branch (was fbffca5).
+(venv) PS D:\Solutions\Flask\fullstackweb> 

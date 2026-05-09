@@ -52,6 +52,10 @@ def contact():
 def services():
     return "Services Page"
 
+@app.route("/profileom")
+def profile():
+    return "Profile Page for om kaushik"
+
 if __name__ == '__main__':
 
     app.run(debug=True, host='127.0.0.1',port=3000)
